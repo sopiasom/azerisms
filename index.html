@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You Know What They Say: A Dictionary of Azerisms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Hanken+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful but neat, a real reference book with a running joke inside
+   IDEA: a printed dictionary page, headwords swiped with highlighter
+   PICTURE: the entries themselves, under a modest title
+   COLOUR and TYPE: white paper, black ink, cobalt for labels, yellow highlighter; Source Serif 4 + Hanken Grotesk
+   LAYOUT: one calm column, compact type sized for a phone */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121318);--ink:light-dark(#16161a,#ececf0);--soft:light-dark(#5d5d68,#a3a3b0);
+--line:light-dark(#e4e4ea,#2a2b33);--acc:light-dark(#1f3fd1,#9aabff);--hi:light-dark(#ffe94d,#5f5520);
+--card:light-dark(#fafafc,#191a20);--danger:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Source Serif 4",Georgia,serif;overflow-x:clip}
+.ui{font-family:"Hanken Grotesk",system-ui,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:22px max(4vw,14px) 60px}
+header h1{font:700 clamp(24px,6vw,32px)/1.1 "Source Serif 4",Georgia,serif;margin:0;text-wrap:balance}
+header p{margin:4px 0 0;color:var(--soft);font-size:13.5px}
+.tools{display:flex;gap:8px;margin:16px 0 10px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;align-items:center}
+.tools input{flex:1 1 0;width:auto}
+.tools button{flex:none;height:44px;padding:0 16px}
+input,select,textarea{font:16px/1.4 "Hanken Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%}
+textarea{min-height:64px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+button{font:600 14px "Hanken Grotesk",system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+button.main{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#10132a)}
+button:disabled{opacity:.45;cursor:default}
+.letters{display:grid;grid-template-columns:repeat(26,minmax(0,1fr));margin-bottom:6px}
+@media(max-width:560px){.letters{grid-template-columns:repeat(13,minmax(0,1fr))}}
+.letters button{min-height:32px;padding:0;border:0;background:none;color:var(--acc);font-size:13px;border-radius:6px}
+.letters button:disabled{color:var(--line)}
+.note{font:13.5px "Hanken Grotesk",system-ui,sans-serif;color:var(--soft);padding:10px 0}
+.letter-h{font:700 13px "Hanken Grotesk",system-ui,sans-serif;color:var(--acc);border-bottom:2px solid var(--ink);padding:18px 0 4px;margin:0}
+article{padding:16px 0;border-bottom:1px solid var(--line);scroll-margin-top:70px}
+article.flash{animation:flash 1.6s ease-out}
+@keyframes flash{0%{background:var(--hi)}100%{background:transparent}}
+@media (prefers-reduced-motion:reduce){article.flash{animation:none;outline:2px solid var(--acc)}}
+.head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.hw{font-size:23px;font-weight:700;line-height:1.2;background:linear-gradient(transparent 55%,var(--hi) 55%);padding:0 3px;margin:0 -3px}
+.pos{font-style:italic;color:var(--soft)}
+.edit{margin-left:auto;min-height:36px;padding:0 12px;font-size:13px;border-color:transparent;background:none;color:var(--acc)}
+dl{margin:8px 0 0;display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:5px 10px}
+dt{font:600 13px/1.6 "Hanken Grotesk",system-ui,sans-serif;color:var(--acc)}
+dd{margin:0}
+dd.quote{font-style:italic}
+.seeal{background:none;border:0;padding:0;min-height:0;font:inherit;color:var(--acc);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.meta{margin-top:10px;font:13px "Hanken Grotesk",system-ui,sans-serif;color:var(--soft)}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:12px;padding:1px 9px;margin-right:6px}
+@media(max-width:480px){dl{grid-template-columns:1fr;gap:0}dt{margin-top:6px}}
+.sheet{position:fixed;inset:0;background:rgb(0 0 0/.45);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.sheet.open{display:flex}
+.panel{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px max(4vw,16px) 22px}
+@media(min-width:600px){.sheet{align-items:center}.panel{border-radius:18px}}
+.panel h2{font:700 20px "Source Serif 4",Georgia,serif;margin:0 0 10px}
+.panel label{display:block;font:600 13px "Hanken Grotesk",system-ui,sans-serif;color:var(--soft);margin:10px 0 4px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.actions .del{color:var(--danger);margin-right:auto}
+.err{color:var(--danger);font:13.5px "Hanken Grotesk",system-ui,sans-serif;margin-top:8px;min-height:1em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>You Know What They Say</h1>
+    <p class="ui" id="count">A Dictionary of Azerisms</p>
+  </header>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search Azerisms" aria-label="Search">
+    <button id="rand" class="ui" title="Jump to a random word">Random</button>
+  </div>
+  <nav class="letters ui" id="letters" aria-label="Jump to letter"></nav>
+  <div id="status" class="note">Loading the dictionary...</div>
+  <main id="list"></main>
+</div>
+
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmtDate = d => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ''); return m ? `${MONTHS[+m[2]-1]} ${+m[3]}, ${m[1]}` : ''; };
+const today = () => { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`; };
+const slug = w => (w.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') || 'word').slice(0,60);
+const AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+let words = [], loaded = false;
+
+function firstLetter(w){ const c = (w.word||'').trim().charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : '#'; }
+
+function entryHTML(w){
+  const see = String(w.seeAlso||'').split(',').map(s=>s.trim()).filter(Boolean)
+    .map(s=>`<button class="seeal" data-see="${esc(s)}">${esc(s)}</button>`).join(', ');
+  const rows = [
+    ['Definition', w.definition, ''],
+    ['Origin', w.origin, ''],
+    ['In a sentence', w.sentence ? `“${w.sentence}”` : '', 'quote'],
+    ['The story', w.story, '']
+  ].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd class="${r[2]}">${esc(r[1])}</dd>`).join('');
+  return `<article id="w-${esc(w.id)}">
+    <div class="head"><span class="hw">${esc(w.word)}</span><span class="pos">${esc(w.pos)}</span></div>
+    <dl>${rows}${see ? `<dt>See also</dt><dd>${see}</dd>` : ''}</dl>
+    <div class="meta">${w.type ? `<span class="chip">${esc(w.type)}</span>` : ''}${w.logged ? 'Logged ' + esc(fmtDate(w.logged)) : ''}</div>
+  </article>`;
+}
+
+function render(){
+  const q = $('q').value.trim().toLowerCase();
+  const shown = words.filter(w => !q || ['word','definition','origin','sentence','story','type'].some(k => String(w[k]||'').toLowerCase().includes(q)));
+  const present = new Set(words.map(firstLetter));
+  $('letters').innerHTML = AZ.map(l => `<button data-letter="${l}" ${present.has(l)?'':'disabled'}>${l}</button>`).join('');
+  $('count').textContent = `A Dictionary of Azerisms · ${words.length} ${words.length===1?'entry':'entries'}`;
+  $('rand').disabled = !words.length;
+  let html = '', last = '';
+  for (const w of shown){
+    const l = firstLetter(w);
+    if (l !== last){ html += `<h3 class="letter-h" id="L-${l}">${l}</h3>`; last = l; }
+    html += entryHTML(w);
+  }
+  $('list').innerHTML = html;
+  if (loaded) $('status').textContent = !words.length ? 'No words yet. Tap “Add word” to log the first one.' : (!shown.length ? 'No words match that search.' : '');
+  $('status').hidden = loaded && !!shown.length;
+}
+
+function jumpTo(id){
+  const el = document.getElementById('w-' + id); if (!el) return;
+  el.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+}
+
+$('q').addEventListener('input', render);
+$('rand').addEventListener('click', () => { if (!words.length) return; $('q').value=''; render(); jumpTo(words[Math.floor(Math.random()*words.length)].id); });
+$('letters').addEventListener('click', e => { const l = e.target.closest('[data-letter]')?.dataset.letter; if (!l) return; $('q').value=''; render(); document.getElementById('L-'+l)?.scrollIntoView({block:'start'}); });
+$('list').addEventListener('click', e => {
+  const see = e.target.closest('[data-see]');
+  if (see){ const t = see.dataset.see.toLowerCase(); const hit = words.find(w => w.word.toLowerCase() === t);
+    if (hit){ $('q').value=''; render(); jumpTo(hit.id); } else { $('q').value = see.dataset.see; render(); } }
+});
+
+render();
+
+(async () => {
+  try {
+    const res = await fetch('words.json', {cache: 'no-cache'});
+    if (!res.ok) throw new Error(res.status);
+    const data = await res.json();
+    words = (Array.isArray(data) ? data : []).filter(w => w && typeof w.word === 'string')
+      .map((w, i) => ({ ...w, id: w.id || slug(w.word) + '-' + i }))
+      .sort((a,b) => a.word.localeCompare(b.word, undefined, {sensitivity:'base'}));
+    loaded = true; render();
+  } catch (e) {
+    loaded = true; $('status').hidden = false; $('status').textContent = 'The dictionary could not load. Check that words.json is next to this page.';
+  }
+})();
+}
+</script>
+</body>
+</html>
