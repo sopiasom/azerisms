@@ -1,5 +1,16 @@
 [
   {
+    "word": "alveoli",
+    "pos": "noun",
+    "type": "Azer usage",
+    "definition": "small pockets of pasta stuffed with cheese or meat",
+    "origin": "Italian, by way of nursing school",
+    "sentence": "Can you pick up some alveoli from the store?",
+    "story": "Azer texted Kait asking if she could pick up some alveoli from the store.",
+    "seeAlso": "RN",
+    "logged": "2026-12-15"
+  },
+  {
     "word": "comparalize",
     "pos": "verb",
     "type": "Azer shortening",
@@ -141,6 +152,28 @@
     "story": "Azer's go-to question for finding out whether someone has plans for the night.",
     "seeAlso": "",
     "logged": "2026-12-01"
+  },
+  {
+    "word": "the great, the bad, and the potential",
+    "pos": "phrase",
+    "type": "Azer blend",
+    "definition": "a complete, honest review of anything, ending on a hopeful note",
+    "origin": "an improved version of \"the good, the bad, and the ugly,\" with good promoted to great and ugly replaced by potential",
+    "sentence": "I told her about the great, the bad, and the potential.",
+    "story": "While telling a story about talking with a hospital COO, Azer said he'd covered the great, the bad, and the potential of PVCC's nursing program with her.",
+    "seeAlso": "RN",
+    "logged": "2026-12-16"
+  },
+  {
+    "word": "Tractor",
+    "pos": "proper noun",
+    "type": "Azer shortening",
+    "definition": "the farm and ranch store, also known as Tractor Supply Co.",
+    "origin": "Tractor Supply Co., trimmed to the only word that matters",
+    "sentence": "Hey, you need anything from Tractor?",
+    "story": "Whenever Azer heads to Tractor Supply, he texts a family friend to see if they need anything.",
+    "seeAlso": "comparalize",
+    "logged": "2026-12-16"
   },
   {
     "word": "vintage",
